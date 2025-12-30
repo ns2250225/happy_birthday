@@ -1,0 +1,23 @@
+version: '3'
+services:
+  backend:
+    build: .
+    volumes:
+      - build_assets:/app/dist
+    environment:
+      - PORT=8080
+    restart: always
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - build_assets:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  build_assets:
